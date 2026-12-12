@@ -7,11 +7,23 @@ import 'package:islami_app/screens/home/home_screen.dart';
 import 'package:islami_app/screens/intro/intro_screen.dart';
 import 'package:islami_app/screens/splash/splash_screen.dart';
 import 'package:islami_app/screens/sura_details/sura_details_screen.dart';
+import 'package:provider/provider.dart';
 
-void main() {
-  runApp(const MyApp());
+import 'providers/most_recent_provider.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  MostRecentProvider provider = MostRecentProvider();
+  await provider.loadRecent();
+
+  runApp(
+    ChangeNotifierProvider(
+      create: (context) => provider,
+      child: const MyApp(),
+    ),
+  );
 }
-
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 

@@ -6,7 +6,9 @@ import 'package:islami_app/core/arabic_normalizer.dart';
 import 'package:islami_app/core/extensions/context_extentions.dart';
 import 'package:islami_app/model/quran/quran_resources.dart';
 import 'package:islami_app/model/quran/sura_model.dart';
+import 'package:islami_app/providers/most_recent_provider.dart';
 import 'package:islami_app/screens/home/tabs/quran/widget/sura_item.dart';
+import 'package:provider/provider.dart';
 
 class SuraListWidget extends StatelessWidget {
   final String searchText;
@@ -31,7 +33,8 @@ class SuraListWidget extends StatelessWidget {
           shrinkWrap: true,
           itemBuilder: (context, index) {
             return InkWell(
-              onTap: () {
+              onTap: (){
+                context.read<MostRecentProvider>().addSura(filteredList[index]);
                 Navigator.pushNamed(
                   context,
                   AppRoutes.suraDetailsRouteName,
